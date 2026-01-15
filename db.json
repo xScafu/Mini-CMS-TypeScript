@@ -1,0 +1,139 @@
+{
+  "prodotti": [
+    {
+      "id": "atp3m",
+      "tipo": "Elettronica",
+      "nome": "Smartphone",
+      "prezzo": 500,
+      "quantita": 10,
+      "costo": 350,
+      "dataAcquisto": "2025-11-25"
+    },
+    {
+      "id": "lef1h",
+      "tipo": "Elettronica",
+      "nome": "Laptop",
+      "prezzo": 300,
+      "quantita": 20,
+      "costo": 150,
+      "dataAcquisto": "2025-11-25"
+    },
+    {
+      "id": "2io4j",
+      "tipo": "Prodotto Digitale",
+      "nome": "Software",
+      "prezzo": 80,
+      "quantita": 1000,
+      "costo": 30,
+      "dataAcquisto": "2025-11-25"
+    },
+    {
+      "id": "95r53",
+      "tipo": "Prodotto Digitale",
+      "nome": "Videogame",
+      "prezzo": 80,
+      "quantita": 1000,
+      "costo": 30,
+      "dataAcquisto": "2025-11-25"
+    },
+    {
+      "id": "40a8",
+      "nome": "Carta",
+      "tipo": "Generico",
+      "costo": "0.8",
+      "prezzo": "1",
+      "quantita": "500",
+      "dataAcquisto": "2025-12-22",
+      "dataSpeciale": "2025-12-26"
+    },
+    {
+      "id": "d80d",
+      "nome": "Mozzarella",
+      "tipo": "Alimentare",
+      "costo": "3",
+      "prezzo": "5",
+      "quantita": "100",
+      "dataAcquisto": "2025-12-22",
+      "dataSpeciale": "2025-12-31"
+    },
+    {
+      "id": "37b9",
+      "nome": "Carne",
+      "tipo": "Alimentare",
+      "costo": "5",
+      "prezzo": "12",
+      "quantita": "500",
+      "dataAcquisto": "2025-12-22",
+      "dataSpeciale": "2025-12-30"
+    },
+    {
+      "id": "2c4e",
+      "nome": "Lavastovglie",
+      "tipo": "Elettrodomestico",
+      "costo": "700",
+      "prezzo": "900",
+      "quantita": "10",
+      "dataAcquisto": "2026-01-14",
+      "dataSpeciale": "2028-01-14",
+      "index": 8
+    }
+  ],
+  "cards": [
+    {
+      "id": "1",
+      "label": "Numero<br> di prodotti",
+      "icon": "barcode",
+      "value": 50
+    },
+    {
+      "id": "2",
+      "label": "Numero<br> di tipi di prodotti",
+      "icon": "notebook-tabs",
+      "value": 10
+    },
+    {
+      "id": "3",
+      "label": "Quatità totale",
+      "icon": "weight",
+      "value": 5000
+    },
+    {
+      "id": "4",
+      "label": "Costo totale",
+      "icon": "banknote-arrow-down",
+      "value": 15000,
+      "moneySymbol": "€"
+    }
+  ],
+  "bilancio": [
+    {
+      "id": "1",
+      "value": 6200,
+      "moneySymbol": "€"
+    },
+    {
+      "id": "2",
+      "label": "Mese scorso",
+      "value": 3200,
+      "moneySymbol": "€"
+    },
+    {
+      "id": "3",
+      "label": "Ultimi 3 mesi",
+      "value": 5000,
+      "moneySymbol": "€"
+    },
+    {
+      "id": "4",
+      "label": "Ultimi 6 mesi",
+      "value": 7500,
+      "moneySymbol": "€"
+    },
+    {
+      "id": "4",
+      "label": "Ultimo anno",
+      "value": 11500,
+      "moneySymbol": "€"
+    }
+  ]
+}

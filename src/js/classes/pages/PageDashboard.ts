@@ -1,0 +1,124 @@
+import {
+  createIcons,
+  SquareChevronLeft,
+  SquareChartGantt,
+  List,
+  ShoppingCart,
+  Scale,
+  Settings,
+  SquareUserRound,
+  Barcode,
+  NotebookTabs,
+  Weight,
+  BanknoteArrowDown,
+  CircleQuestionMark,
+  Search,
+} from "lucide";
+import { LoadingSpinner } from "../components/LoadingSpinner.ts";
+
+export class PageDashboard {
+  cards: Array<object>;
+  date: Date;
+  spinner: LoadingSpinner;
+
+  constructor() {
+    this.cards = [];
+    this.date = new Date();
+    this.spinner = new LoadingSpinner();
+  }
+
+  init() {
+    this.fetchCards();
+    this.fetchBilancio();
+  }
+
+  async fetchCards() {
+    //fetch dati
+    this.spinner.spinnerIsActive(true);
+    try {
+      const response = await fetch("http://localhost:3000/cards");
+      const data = await response.json();
+      this.createCards(data);
+      this.spinner.spinnerIsActive(false);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+  createCards(data: Array<any>) {
+    const template = document.querySelector(
+      "#template-card"
+    ) as HTMLTemplateElement;
+    const wrapper = document.querySelector(".cards-riassunto");
+    if (!template || !wrapper) return;
+    for (let i = 0; i <= data.length - 1; i++) {
+      const clone: any = template.content.cloneNode(true);
+      if (data[i].moneySymbol) {
+        clone.querySelector(
+          ".js-card-value"
+        ).innerHTML = `${data[i].value} ${data[i].moneySymbol}`;
+      } else {
+        clone.querySelector(".js-card-value").innerHTML = data[i].value;
+      }
+      clone.querySelector(".js-card-title").innerHTML = data[i].label;
+      clone
+        .querySelector(".js-card-icon")
+        .setAttribute("data-lucide", data[i].icon);
+
+      console.log(data[i].icon);
+
+      createIcons({
+        icons: {
+          SquareChevronLeft,
+          SquareChartGantt,
+          List,
+          ShoppingCart,
+          Scale,
+          Settings,
+          SquareUserRound,
+          Barcode,
+          NotebookTabs,
+          Weight,
+          BanknoteArrowDown,
+          CircleQuestionMark,
+          Search,
+        },
+      });
+
+      wrapper.appendChild(clone);
+    }
+  }
+
+  async fetchBilancio() {
+    try {
+      fetch("http://localhost:3000/bilancio")
+        .then((data) => data.json())
+        .then((data) => this.populateBilancio(data));
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  populateBilancio(data: Array<any>) {
+    const bilancio = document.querySelector(".js-bilancio") as Element;
+    bilancio.innerHTML = `${data[0].value} ${data[0].moneySymbol}` as string;
+    const template = document.querySelector(
+      "#card-bilancio-content"
+    ) as HTMLTemplateElement;
+    const container = document.querySelector(
+      ".js-card-data-container"
+    ) as Element;
+    for (let i = 1; i <= data.length - 1; i++) {
+      const clone: any = template.content.cloneNode(true);
+      if (data[i].label) {
+        clone.querySelector(".js-balance-label").innerHTML = data[i].label;
+        clone.querySelector(
+          ".js-balance-value"
+        ).innerHTML = `${data[i].value} ${data[i].moneySymbol}`;
+      }
+      container.appendChild(clone);
+    }
+
+    const spanDate = document.querySelector(".js-date") as Element;
+    spanDate.innerHTML = `${this.date.getDate()}-${this.date.getMonth()}-${this.date.getFullYear()}`;
+  }
+}
